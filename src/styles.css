@@ -1,0 +1,308 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-cave-deep: var(--cave-deep);
+  --color-stone-surface: var(--stone-surface);
+  --color-gold: var(--gold);
+  --color-gold-glow: var(--gold-glow);
+  --color-wine: var(--wine);
+  --color-wine-bright: var(--wine-bright);
+  --color-parchment: var(--parchment);
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-display: "Cinzel", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  --radius: 0.625rem;
+  /* Georgian Cuisine Magnolia — Basalt Cave, Carved Walnut, Amber Firelight & Saperavi Wine */
+  --background: oklch(0.175 0.008 55);
+  --cave-deep: oklch(0.135 0.007 52);
+  --stone-surface: oklch(0.205 0.017 52);
+  --foreground: oklch(0.945 0.018 82);
+  --parchment: oklch(0.945 0.018 82);
+  --card: oklch(0.235 0.024 48);
+  --card-foreground: oklch(0.945 0.018 82);
+  --popover: oklch(0.21 0.02 48);
+  --popover-foreground: oklch(0.945 0.018 82);
+  --primary: oklch(0.72 0.125 75);
+  --primary-foreground: oklch(0.165 0.012 52);
+  --gold: oklch(0.72 0.125 75);
+  --gold-glow: oklch(0.81 0.125 78);
+  --secondary: oklch(0.25 0.026 48);
+  --secondary-foreground: oklch(0.945 0.018 82);
+  --muted: oklch(0.22 0.016 52);
+  --muted-foreground: oklch(0.74 0.028 72);
+  --accent: oklch(0.35 0.12 18);
+  --accent-foreground: oklch(0.945 0.018 82);
+  --wine: oklch(0.35 0.12 18);
+  --wine-bright: oklch(0.44 0.14 18);
+  --destructive: oklch(0.55 0.2 22);
+  --destructive-foreground: oklch(0.95 0.015 82);
+  --border: oklch(0.31 0.028 58);
+  --input: oklch(0.29 0.024 55);
+  --ring: oklch(0.72 0.125 75);
+  --chart-1: oklch(0.72 0.125 75);
+  --chart-2: oklch(0.35 0.12 18);
+  --chart-3: oklch(0.55 0.09 65);
+  --chart-4: oklch(0.81 0.125 78);
+  --chart-5: oklch(0.44 0.14 18);
+  --sidebar: oklch(0.175 0.008 55);
+  --sidebar-foreground: oklch(0.945 0.018 82);
+  --sidebar-primary: oklch(0.72 0.125 75);
+  --sidebar-primary-foreground: oklch(0.165 0.012 52);
+  --sidebar-accent: oklch(0.25 0.026 48);
+  --sidebar-accent-foreground: oklch(0.945 0.018 82);
+  --sidebar-border: oklch(0.31 0.028 58);
+  --sidebar-ring: oklch(0.72 0.125 75);
+  --shadow-gold-glow: 0 18px 46px -18px oklch(0.72 0.125 75 / 32%);
+  --shadow-cave: 0 24px 60px -24px oklch(0.06 0.005 50 / 85%);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.175 0.008 55);
+  --foreground: oklch(0.945 0.018 82);
+  --card: oklch(0.235 0.024 48);
+  --card-foreground: oklch(0.945 0.018 82);
+  --popover: oklch(0.21 0.02 48);
+  --popover-foreground: oklch(0.945 0.018 82);
+  --primary: oklch(0.72 0.125 75);
+  --primary-foreground: oklch(0.165 0.012 52);
+  --secondary: oklch(0.25 0.026 48);
+  --secondary-foreground: oklch(0.945 0.018 82);
+  --muted: oklch(0.22 0.016 52);
+  --muted-foreground: oklch(0.74 0.028 72);
+  --accent: oklch(0.35 0.12 18);
+  --accent-foreground: oklch(0.945 0.018 82);
+  --destructive: oklch(0.55 0.2 22);
+  --destructive-foreground: oklch(0.95 0.015 82);
+  --border: oklch(0.31 0.028 58);
+  --input: oklch(0.29 0.024 55);
+  --ring: oklch(0.72 0.125 75);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+  }
+}
+
+@keyframes candle-flicker {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: scale(1);
+  }
+  35% {
+    opacity: 0.92;
+    transform: scale(1.04);
+  }
+  70% {
+    opacity: 0.72;
+    transform: scale(0.97);
+  }
+}
+
+@keyframes water-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes ember-drift {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.7);
+  }
+  25% {
+    opacity: 0.75;
+  }
+  80% {
+    opacity: 0.35;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-64px) scale(1.15);
+  }
+}
+
+@utility stone-card {
+  position: relative;
+  background-image:
+    radial-gradient(circle at 18% 0%, oklch(0.72 0.125 75 / 9%), transparent 56%),
+    linear-gradient(155deg, oklch(0.24 0.025 48 / 92%) 0%, oklch(0.185 0.014 52 / 96%) 100%);
+  border: 1px solid oklch(0.72 0.125 75 / 18%);
+  box-shadow: var(--shadow-cave);
+}
+
+@utility gold-glow-hover {
+  transition:
+    transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 320ms ease,
+    box-shadow 360ms ease;
+  &:hover {
+    border-color: oklch(0.72 0.125 75 / 55%);
+    box-shadow: var(--shadow-gold-glow), var(--shadow-cave);
+  }
+}
+
+@utility cave-texture-band {
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% 0%, oklch(0.35 0.12 18 / 16%), transparent 70%),
+    radial-gradient(circle at 85% 40%, oklch(0.72 0.125 75 / 7%), transparent 52%),
+    linear-gradient(
+      180deg,
+      oklch(0.175 0.008 55) 0%,
+      oklch(0.145 0.01 50) 50%,
+      oklch(0.175 0.008 55) 100%
+    );
+}
+
+@utility water-shimmer-line {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    oklch(0.72 0.125 75 / 55%) 30%,
+    oklch(0.86 0.09 80 / 90%) 50%,
+    oklch(0.72 0.125 75 / 55%) 70%,
+    transparent 100%
+  );
+  background-size: 220% 100%;
+  animation: water-shimmer 5.5s ease-in-out infinite;
+}
+
+@utility candle-aura {
+  animation: candle-flicker 4.8s ease-in-out infinite;
+}
+
+@utility dark-map-filter {
+  filter: grayscale(100%) invert(94%) sepia(24%) hue-rotate(355deg) saturate(145%) brightness(82%)
+    contrast(106%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Mkhedruli typography follows the same semantic font roles as the original design. */
+html[lang="ka"] {
+  --font-sans: "Noto Sans Georgian", system-ui, sans-serif;
+  --font-serif: "Noto Serif Georgian", Georgia, serif;
+  --font-display: "Noto Serif Georgian", Georgia, serif;
+}
+html[lang="ka"] body {
+  font-family: var(--font-sans);
+}
+html[lang="ka"] * {
+  letter-spacing: 0;
+}
+html[lang="ka"] h1,
+html[lang="ka"] h2,
+html[lang="ka"] h3 {
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+html[lang="ka"] button,
+html[lang="ka"] a {
+  white-space: normal;
+}
